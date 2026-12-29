@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:m="using:SubTrack.Models"
+             x:Class="SubTrack.Views.SubscriptionDetailView"
+             x:DataType="m:Subscription">
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="20">
+      <StackPanel Spacing="2">
+        <TextBlock Classes="title" Text="{Binding Name}" TextWrapping="Wrap" />
+        <TextBlock Classes="status" Classes.active="{Binding IsActive}" Text="{Binding Status}" />
+      </StackPanel>
+
+      <StackPanel Spacing="2">
+        <TextBlock Classes="number" FontSize="26" FontWeight="SemiBold" Text="{Binding PriceText}" />
+        <TextBlock Classes="muted" Text="{Binding Period}" />
+      </StackPanel>
+
+      <Border Classes="line" />
+
+      <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+        <TextBlock Classes="muted" Text="Kategori" />
+        <TextBlock Grid.Column="1" Text="{Binding Category}" />
+
+        <TextBlock Grid.Row="1" Margin="0,12,0,0" Classes="muted" Text="Aylık karşılığı" />
+        <TextBlock Grid.Row="1" Margin="0,12,0,0" Grid.Column="1" Classes="number" Text="{Binding MonthlyCostText}" />
+
+        <TextBlock Grid.Row="2" Margin="0,12,0,0" Classes="muted" Text="Sonraki ödeme" />
+        <TextBlock Grid.Row="2" Margin="0,12,0,0" Grid.Column="1" Text="{Binding NextPaymentDate, StringFormat='d MMMM yyyy'}" />
+
+        <TextBlock Grid.Row="3" Grid.Column="1" Classes="muted" Classes.overdue="{Binding IsOverdue}"
+                   IsVisible="{Binding IsActive}" Text="{Binding DaysLeftText}" />
+
+        <TextBlock Grid.Row="4" Margin="0,12,0,0" Classes="muted" Text="Başlangıç" />
+        <TextBlock Grid.Row="4" Margin="0,12,0,0" Grid.Column="1" Text="{Binding StartDate, StringFormat='d MMMM yyyy'}" />
+      </Grid>
+
+      <StackPanel Spacing="4">
+        <TextBlock Classes="muted" Text="Açıklama" />
+        <TextBlock Text="{Binding NoteText}" TextWrapping="Wrap" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

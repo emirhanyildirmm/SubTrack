@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SubTrack.ViewModels"
+             x:Class="SubTrack.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="32,24" Spacing="24" MaxWidth="640" HorizontalAlignment="Left">
+      <TextBlock Classes="title" Text="Ayarlar" />
+
+      <StackPanel Spacing="8">
+        <TextBlock Classes="heading" Text="Veri dosyası" />
+        <TextBlock Classes="muted" TextWrapping="Wrap"
+                   Text="Abonelikler yalnızca bu bilgisayarda, aşağıdaki JSON dosyasında saklanır." />
+        <SelectableTextBlock Text="{Binding DataFilePath}" TextWrapping="Wrap" />
+        <Button Content="Klasörü aç" Command="{Binding OpenFolderCommand}" Margin="0,4,0,0" />
+      </StackPanel>
+
+      <Border Classes="line" />
+
+      <StackPanel Spacing="8">
+        <TextBlock Classes="heading" Text="Hakkında" />
+        <TextBlock TextWrapping="Wrap"
+                   Text="SubTrack, ücretli abonelikleri ve ödeme tarihlerini tek yerden takip etmek için hazırlanmış bir masaüstü uygulamasıdır." />
+        <TextBlock Classes="muted" Text="BPR213 Görsel Programlama I dönem sonu projesi" />
+        <TextBlock Classes="muted" Text="{Binding DotNetVersion}" />
+        <TextBlock Classes="muted" Text="{Binding AvaloniaVersion}" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

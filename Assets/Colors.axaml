@@ -1,0 +1,53 @@
+<!-- Uygulamadaki bütün renkler yalnızca burada tanımlanır. -->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <SolidColorBrush x:Key="SidebarBrush" Color="#111314" />
+  <SolidColorBrush x:Key="BackgroundBrush" Color="#17191B" />
+  <SolidColorBrush x:Key="SurfaceBrush" Color="#1D2022" />
+  <SolidColorBrush x:Key="RaisedBrush" Color="#282C2F" />
+  <SolidColorBrush x:Key="HoverBrush" Color="#212527" />
+  <SolidColorBrush x:Key="LineBrush" Color="#2D3134" />
+  <SolidColorBrush x:Key="FieldLineBrush" Color="#454B4F" />
+
+  <SolidColorBrush x:Key="TextBrush" Color="#EEECE7" />
+  <SolidColorBrush x:Key="MutedBrush" Color="#A3A6A3" />
+
+  <SolidColorBrush x:Key="AccentBrush" Color="#F2B544" />
+  <SolidColorBrush x:Key="AccentHoverBrush" Color="#FFC65C" />
+  <SolidColorBrush x:Key="OnAccentBrush" Color="#1C1505" />
+
+  <SolidColorBrush x:Key="SuccessBrush" Color="#7FCBA4" />
+  <SolidColorBrush x:Key="DangerBrush" Color="#F58A7C" />
+  <SolidColorBrush x:Key="DangerHoverBrush" Color="#FFA194" />
+  <SolidColorBrush x:Key="ScrimBrush" Color="#B8000000" />
+
+  <!-- Avalonia'nın hazır kontrollerinin renkleri -->
+  <StaticResource x:Key="TextControlBackground" ResourceKey="SurfaceBrush" />
+  <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="HoverBrush" />
+  <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="SurfaceBrush" />
+  <StaticResource x:Key="TextControlBorderBrush" ResourceKey="FieldLineBrush" />
+  <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="MutedBrush" />
+  <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="AccentBrush" />
+  <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="MutedBrush" />
+  <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="MutedBrush" />
+  <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="MutedBrush" />
+  <StaticResource x:Key="TextControlBackgroundDisabled" ResourceKey="BackgroundBrush" />
+  <StaticResource x:Key="TextControlBorderBrushDisabled" ResourceKey="LineBrush" />
+  <StaticResource x:Key="ComboBoxBackgroundDisabled" ResourceKey="BackgroundBrush" />
+  <StaticResource x:Key="ComboBoxBorderBrushDisabled" ResourceKey="LineBrush" />
+  <StaticResource x:Key="ComboBoxItemBackgroundSelected" ResourceKey="FieldLineBrush" />
+  <StaticResource x:Key="ComboBoxItemBackgroundSelectedPointerOver" ResourceKey="FieldLineBrush" />
+  <StaticResource x:Key="ComboBoxItemBackgroundSelectedPressed" ResourceKey="FieldLineBrush" />
+  <StaticResource x:Key="ComboBoxBackground" ResourceKey="SurfaceBrush" />
+  <StaticResource x:Key="ComboBoxBackgroundPointerOver" ResourceKey="HoverBrush" />
+  <StaticResource x:Key="ComboBoxBackgroundPressed" ResourceKey="HoverBrush" />
+  <StaticResource x:Key="ComboBoxBorderBrush" ResourceKey="FieldLineBrush" />
+  <StaticResource x:Key="ComboBoxBorderBrushPointerOver" ResourceKey="MutedBrush" />
+  <StaticResource x:Key="ComboBoxDropDownBackground" ResourceKey="RaisedBrush" />
+  <StaticResource x:Key="ComboBoxPlaceHolderForeground" ResourceKey="MutedBrush" />
+  <StaticResource x:Key="CalendarDatePickerBackground" ResourceKey="SurfaceBrush" />
+  <StaticResource x:Key="CalendarDatePickerBackgroundPointerOver" ResourceKey="HoverBrush" />
+  <StaticResource x:Key="CalendarDatePickerBorderBrush" ResourceKey="FieldLineBrush" />
+  <StaticResource x:Key="CalendarDatePickerBorderBrushPointerOver" ResourceKey="MutedBrush" />
+</ResourceDictionary>

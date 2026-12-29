@@ -1,0 +1,132 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SubTrack.ViewModels"
+             xmlns:m="using:SubTrack.Models"
+             x:Class="SubTrack.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel">
+
+  <UserControl.Resources>
+    <!-- Kategori ve periyot dağılımı aynı satır şablonunu kullanır -->
+    <DataTemplate x:Key="GroupRow" x:DataType="vm:GroupCount">
+      <Grid ColumnDefinitions="90,*,32" Margin="0,7">
+        <TextBlock Text="{Binding Name}" />
+        <ProgressBar Grid.Column="1" Value="{Binding Percent}" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="2" Classes="number" Text="{Binding Count}" TextAlignment="Right" />
+      </Grid>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <Panel>
+    <!-- Hiç kayıt yokken -->
+    <StackPanel IsVisible="{Binding IsEmpty}" Spacing="12" MaxWidth="400"
+                HorizontalAlignment="Center" VerticalAlignment="Center">
+      <TextBlock Classes="title" Text="Henüz aboneliğin yok" TextAlignment="Center" />
+      <TextBlock Classes="muted" TextWrapping="Wrap" TextAlignment="Center"
+                 Text="İlk aboneliğini eklediğinde aylık giderin ve yaklaşan ödemelerin burada görünür." />
+      <Button Classes="primary" Content="İlk aboneliğini ekle" Margin="0,8,0,0"
+              HorizontalAlignment="Center" Command="{Binding AddFirstCommand}" />
+    </StackPanel>
+
+    <ScrollViewer IsVisible="{Binding !IsEmpty}">
+      <StackPanel Margin="32,24,32,32" Spacing="24">
+        <TextBlock Classes="title" Text="Genel Bakış" />
+
+        <!-- Giderler ve sayılar -->
+        <Grid ColumnDefinitions="*,Auto">
+          <ItemsControl ItemsSource="{Binding Totals}" IsVisible="{Binding HasActive}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:CurrencyTotal">
+                <StackPanel Margin="0,0,44,8" Spacing="2">
+                  <TextBlock Classes="muted" Text="Aylık gider" />
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock Classes="number" FontSize="36" FontWeight="SemiBold" LetterSpacing="-1"
+                               Text="{Binding Monthly, StringFormat=N2}" />
+                    <TextBlock Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"
+                               VerticalAlignment="Bottom" Margin="0,0,0,7" Text="{Binding Currency}" />
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="5">
+                    <TextBlock Classes="muted" Text="Yıllık" />
+                    <TextBlock Classes="muted number" Text="{Binding Yearly, StringFormat=N2}" />
+                    <TextBlock Classes="muted" Text="{Binding Currency}" />
+                  </StackPanel>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock IsVisible="{Binding !HasActive}" Classes="muted" VerticalAlignment="Center"
+                     Text="Aktif abonelik olmadığı için gider hesaplanmadı." />
+
+          <Border Grid.Column="1" BorderBrush="{StaticResource LineBrush}" BorderThickness="1,0,0,0" Padding="28,4,0,4">
+            <Grid ColumnDefinitions="Auto,Auto" RowDefinitions="Auto,Auto" VerticalAlignment="Center">
+              <TextBlock Classes="number heading" FontSize="20" Text="{Binding ActiveCount}" TextAlignment="Right" />
+              <TextBlock Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Text="aktif abonelik" />
+              <TextBlock Grid.Row="1" Classes="number heading" FontSize="20" Margin="0,10,0,0"
+                         Text="{Binding UpcomingCount}" TextAlignment="Right" />
+              <TextBlock Grid.Row="1" Grid.Column="1" Margin="12,10,0,0" VerticalAlignment="Center"
+                         Text="ödeme, 30 gün içinde" />
+            </Grid>
+          </Border>
+        </Grid>
+
+        <Border Classes="line" />
+
+        <!-- Sol: kayıt listeleri, sağ: dağılımlar -->
+        <Grid ColumnDefinitions="3*,48,2*">
+          <StackPanel Spacing="32">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="heading" Text="Yaklaşan ödemeler" />
+              <TextBlock Classes="muted" IsVisible="{Binding !HasUpcoming}"
+                         Text="Önümüzdeki 30 gün içinde ödeme yok." />
+              <ItemsControl ItemsSource="{Binding NextPayments}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="m:Subscription">
+                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,8">
+                      <Border Classes="initial"><TextBlock Text="{Binding Initial}" /></Border>
+                      <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                        <TextBlock Classes="strong" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Classes="muted" Text="{Binding NextPaymentDate, StringFormat='d MMMM yyyy'}" />
+                      </StackPanel>
+                      <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                        <TextBlock Classes="number" Text="{Binding PriceText}" TextAlignment="Right" />
+                        <TextBlock Classes="muted" Text="{Binding DaysLeftText}" TextAlignment="Right" />
+                      </StackPanel>
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+              <TextBlock Classes="heading" Text="Son eklenenler" />
+              <ItemsControl ItemsSource="{Binding Recent}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="m:Subscription">
+                    <Grid ColumnDefinitions="*,100,130" Margin="0,6">
+                      <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Grid.Column="1" Classes="muted" Text="{Binding Category}" VerticalAlignment="Center" />
+                      <TextBlock Grid.Column="2" Classes="number" Text="{Binding PriceText}" TextAlignment="Right" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </StackPanel>
+
+          <StackPanel Grid.Column="2" Spacing="32" IsVisible="{Binding HasActive}">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="heading" Text="Kategoriler" />
+              <ItemsControl ItemsSource="{Binding Categories}" ItemTemplate="{StaticResource GroupRow}" />
+            </StackPanel>
+            <StackPanel Spacing="8">
+              <TextBlock Classes="heading" Text="Ödeme periyotları" />
+              <ItemsControl ItemsSource="{Binding Periods}" ItemTemplate="{StaticResource GroupRow}" />
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+  </Panel>
+</UserControl>

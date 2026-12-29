@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SubTrack.ViewModels"
+             xmlns:m="using:SubTrack.Models"
+             x:Class="SubTrack.Views.SubscriptionFormView"
+             x:DataType="vm:SubscriptionFormViewModel">
+
+  <UserControl.Styles>
+    <!-- Etiket, giriş alanı ve hata mesajı alt alta durur -->
+    <Style Selector="StackPanel.field">
+      <Setter Property="Spacing" Value="4" />
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="14">
+      <StackPanel Spacing="2">
+        <TextBlock Classes="title" FontSize="20" Text="{Binding Title}" />
+        <TextBlock Classes="muted" Text="* işaretli alanlar zorunludur." />
+      </StackPanel>
+
+      <StackPanel Classes="field">
+        <TextBlock Classes="muted" Text="Abonelik adı *" />
+        <TextBox x:Name="NameBox" Text="{Binding Name}" MaxLength="60" Watermark="Örnek: Netflix" />
+        <TextBlock Classes="error" Text="{Binding NameError}" IsVisible="{Binding NameError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+
+      <StackPanel Classes="field">
+        <Grid ColumnDefinitions="*,8,92" RowDefinitions="Auto,4,Auto">
+          <TextBlock Classes="muted" Text="Ücret *" />
+          <TextBlock Grid.Column="2" Classes="muted" Text="Para birimi *" />
+          <TextBox Grid.Row="2" Text="{Binding PriceText}" Watermark="149,90" />
+          <ComboBox Grid.Row="2" Grid.Column="2" ItemsSource="{x:Static m:Options.Currencies}" SelectedItem="{Binding Currency}" />
+        </Grid>
+        <TextBlock Classes="error" Text="{Binding PriceError}" IsVisible="{Binding PriceError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+
+      <StackPanel Classes="field">
+        <Grid ColumnDefinitions="*,8,*" RowDefinitions="Auto,4,Auto">
+          <TextBlock Classes="muted" Text="Kategori *" />
+          <TextBlock Grid.Column="2" Classes="muted" Text="Ödeme periyodu *" />
+          <ComboBox Grid.Row="2" ItemsSource="{x:Static m:Options.Categories}" SelectedItem="{Binding Category}" PlaceholderText="Seç" />
+          <ComboBox Grid.Row="2" Grid.Column="2" ItemsSource="{x:Static m:Options.Periods}" SelectedItem="{Binding Period}" />
+        </Grid>
+        <TextBlock Classes="error" Text="{Binding OptionError}" IsVisible="{Binding OptionError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+
+      <StackPanel Classes="field">
+        <TextBlock Classes="muted" Text="Durum *" />
+        <ComboBox ItemsSource="{x:Static m:Options.Statuses}" SelectedItem="{Binding Status}" />
+      </StackPanel>
+
+      <StackPanel Classes="field">
+        <Grid ColumnDefinitions="*,8,*" RowDefinitions="Auto,4,Auto">
+          <TextBlock Classes="muted" Text="Başlangıç *" />
+          <TextBlock Grid.Column="2" Classes="muted" Text="Sonraki ödeme *" />
+          <CalendarDatePicker Grid.Row="2" SelectedDate="{Binding StartDate}" Watermark="gg.aa.yyyy"
+                              SelectedDateFormat="Custom" CustomDateFormatString="dd.MM.yyyy" />
+          <CalendarDatePicker Grid.Row="2" Grid.Column="2" SelectedDate="{Binding NextPaymentDate}" Watermark="gg.aa.yyyy"
+                              SelectedDateFormat="Custom" CustomDateFormatString="dd.MM.yyyy" />
+        </Grid>
+        <TextBlock Classes="error" Text="{Binding DateError}" IsVisible="{Binding DateError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+
+      <StackPanel Classes="field">
+        <TextBlock Classes="muted" Text="Açıklama" />
+        <TextBox Text="{Binding Note}" Watermark="İsteğe bağlı" AcceptsReturn="True" TextWrapping="Wrap"
+                 MaxLength="300" Height="76" VerticalContentAlignment="Top" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,127 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SubTrack.ViewModels"
+             xmlns:m="using:SubTrack.Models"
+             xmlns:views="using:SubTrack.Views"
+             x:Class="SubTrack.Views.SubscriptionListView"
+             x:DataType="vm:SubscriptionListViewModel">
+
+  <Grid ColumnDefinitions="*,324">
+
+    <!-- Sol: arama, filtre ve liste. Form açıkken başka kayıt seçilemez. -->
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Margin="24,24,20,16" IsEnabled="{Binding IsListEnabled}">
+
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel>
+          <TextBlock Classes="title" Text="Aboneliklerim" />
+          <TextBlock Classes="muted number" Text="{Binding CountText}" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+          <Button Content="Düzenle" Command="{Binding EditCommand}" />
+          <Button Classes="danger" Content="Sil" Command="{Binding DeleteCommand}" />
+          <Button Classes="primary" Content="Yeni abonelik" Command="{Binding AddCommand}" />
+        </StackPanel>
+      </Grid>
+
+      <Grid Grid.Row="1" ColumnDefinitions="*,8,132,8,132,8,Auto" RowDefinitions="Auto,4,Auto" Margin="0,20,0,16">
+        <TextBlock Classes="muted" Text="Ada göre ara" />
+        <TextBlock Grid.Column="2" Classes="muted" Text="Kategori" />
+        <TextBlock Grid.Column="4" Classes="muted" Text="Durum" />
+        <TextBox Grid.Row="2" Text="{Binding SearchText}" Watermark="Abonelik adı" />
+        <ComboBox Grid.Row="2" Grid.Column="2" ItemsSource="{x:Static m:Options.CategoryFilters}"
+                  SelectedItem="{Binding CategoryFilter}" />
+        <ComboBox Grid.Row="2" Grid.Column="4" ItemsSource="{x:Static m:Options.StatusFilters}"
+                  SelectedItem="{Binding StatusFilter}" />
+        <Button Grid.Row="2" Grid.Column="6" Content="Temizle" Command="{Binding ClearFiltersCommand}" />
+      </Grid>
+
+      <StackPanel Grid.Row="2" Spacing="8">
+        <Grid ColumnDefinitions="48,*,112,116,88" Margin="12,0">
+          <TextBlock Grid.ColumnSpan="2" Classes="muted" Text="Abonelik" />
+          <TextBlock Grid.Column="2" Classes="muted" Text="Ücret" />
+          <TextBlock Grid.Column="3" Classes="muted" Text="Sonraki ödeme" />
+          <TextBlock Grid.Column="4" Classes="muted" Text="Durum" />
+        </Grid>
+        <Border Classes="line" Margin="0,0,0,6" />
+      </StackPanel>
+
+      <Panel Grid.Row="3">
+        <ListBox Classes="records" ItemsSource="{Binding VisibleSubscriptions}" SelectedItem="{Binding Selected}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="m:Subscription">
+              <Grid ColumnDefinitions="48,*,112,116,88">
+                <Border Classes="initial" HorizontalAlignment="Left"><TextBlock Text="{Binding Initial}" /></Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,8,0">
+                  <TextBlock Classes="strong" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Classes="muted" Text="{Binding Category}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                  <TextBlock Classes="number" Text="{Binding PriceText}" />
+                  <TextBlock Classes="muted" Text="{Binding Period}" />
+                </StackPanel>
+                <StackPanel Grid.Column="3" VerticalAlignment="Center">
+                  <TextBlock Classes="number" Text="{Binding NextPaymentDate, StringFormat='dd.MM.yyyy'}" />
+                  <TextBlock Classes="muted" Classes.overdue="{Binding IsOverdue}"
+                             IsVisible="{Binding IsActive}" Text="{Binding DaysLeftText}" />
+                </StackPanel>
+                <TextBlock Grid.Column="4" Classes="status" Classes.active="{Binding IsActive}"
+                           Text="{Binding Status}" VerticalAlignment="Center" />
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel IsVisible="{Binding IsEmpty}" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="6">
+          <TextBlock Classes="heading" Text="Liste boş" TextAlignment="Center" />
+          <TextBlock Classes="muted" Text="Başlamak için “Yeni abonelik” butonunu kullan." TextAlignment="Center" />
+        </StackPanel>
+
+        <StackPanel IsVisible="{Binding HasNoResult}" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="6">
+          <TextBlock Classes="heading" Text="Kayıt bulunamadı" TextAlignment="Center" />
+          <TextBlock Classes="muted" Text="Arama veya filtrelerle eşleşen abonelik yok." TextAlignment="Center" />
+          <Button Content="Filtreleri temizle" Command="{Binding ClearFiltersCommand}"
+                  HorizontalAlignment="Center" Margin="0,8,0,0" />
+        </StackPanel>
+      </Panel>
+    </Grid>
+
+    <!-- Sağ: ayrıntı, form veya yönlendirme yazısı -->
+    <Border Grid.Column="1" Background="{StaticResource SurfaceBrush}"
+            BorderBrush="{StaticResource LineBrush}" BorderThickness="1,0,0,0">
+      <Panel>
+        <TextBlock IsVisible="{Binding ShowSelectionHint}" Classes="muted" TextWrapping="Wrap"
+                   TextAlignment="Center" VerticalAlignment="Center" Margin="40"
+                   Text="Ayrıntılarını görmek için listeden bir abonelik seç." />
+
+        <DockPanel IsVisible="{Binding ShowDetail}">
+          <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,8,*" Margin="24,12,24,20">
+            <Button Content="Düzenle" Command="{Binding EditCommand}" HorizontalAlignment="Stretch" />
+            <Button Grid.Column="2" Classes="danger" Content="Sil" Command="{Binding DeleteCommand}"
+                    HorizontalAlignment="Stretch" />
+          </Grid>
+          <ContentControl Content="{Binding Selected}">
+            <ContentControl.ContentTemplate>
+              <DataTemplate x:DataType="m:Subscription"><views:SubscriptionDetailView /></DataTemplate>
+            </ContentControl.ContentTemplate>
+          </ContentControl>
+        </DockPanel>
+
+        <DockPanel IsVisible="{Binding IsFormOpen}">
+          <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0"
+                  Padding="24,12,24,20">
+            <Grid ColumnDefinitions="*,8,*">
+              <Button Content="İptal" Command="{Binding CancelFormCommand}" HorizontalAlignment="Stretch" />
+              <Button Grid.Column="2" Classes="primary" Content="Kaydet" Command="{Binding SaveCommand}"
+                      HorizontalAlignment="Stretch" />
+            </Grid>
+          </Border>
+          <ContentControl Content="{Binding Form}">
+            <ContentControl.ContentTemplate>
+              <DataTemplate x:DataType="vm:SubscriptionFormViewModel"><views:SubscriptionFormView /></DataTemplate>
+            </ContentControl.ContentTemplate>
+          </ContentControl>
+        </DockPanel>
+      </Panel>
+    </Border>
+  </Grid>
+</UserControl>
